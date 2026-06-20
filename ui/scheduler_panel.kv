@@ -1,0 +1,671 @@
+<SchedulerPanel>:
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_y: 1
+        size_hint_x: 1
+        spacing: 10
+
+        Label:
+            text: "Weekly Scheduler"
+            size_hint_y: None
+            height: Window.height * 0.15
+            font_size: min(self.height * 0.6, self.width * 0.15)
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: Window.height * 0.1
+            width: Window.width
+
+            Button:
+                text: "Save/Apply Schedule"
+                on_release: root.save_schedule()
+                font_size: min(self.height * 0.4, self.width * 0.1)
+
+            Button:
+                text: "Load Schedule"
+                on_release: root.load_schedule()
+                font_size: min(self.height * 0.4, self.width * 0.1)
+
+            Button:
+                text: "Back"
+                on_release: root.back_to_main()
+                font_size: min(self.height * 0.4, self.width * 0.1)
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: Window.height * 0.1
+            width: Window.width
+
+            Button:
+                text: "Mon"
+                background_color: (0, 1, 1, 1) if root.days_list[0] else (1, 1, 1, 1)
+                on_release: root.change_day(0)
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+            Button:
+                text: "Tue"
+                background_color: (0, 1, 1, 1) if root.days_list[1] else (1, 1, 1, 1)
+                on_release: root.change_day(1)
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+            Button:
+                text: "Wed"
+                background_color: (0, 1, 1, 1) if root.days_list[2] else (1, 1, 1, 1)
+                on_release: root.change_day(2)
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+            Button:
+                text: "Thu"
+                background_color: (0, 1, 1, 1) if root.days_list[3] else (1, 1, 1, 1)
+                on_release: root.change_day(3)
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+            Button:
+                text: "Fri"
+                background_color: (0, 1, 1, 1) if root.days_list[4] else (1, 1, 1, 1)
+                on_release: root.change_day(4)
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+            Button:
+                text: "Sat"
+                background_color: (0, 1, 1, 1) if root.days_list[5] else (1, 1, 1, 1)
+                on_release: root.change_day(5)
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+            Button:
+                text: "Sun"
+                background_color: (0, 1, 1, 1) if root.days_list[6] else (1, 1, 1, 1)
+                on_release: root.change_day(6)
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+
+        GridLayout:
+            id: button_grid
+            cols: 12
+            rows: 8
+            spacing: 5
+            padding: 10
+
+            Button:
+                text: "00:00"
+                on_release: root.on_button_press(0)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[0] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "00:15"
+                on_release: root.on_button_press(1)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[1] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "00:30"
+                on_release: root.on_button_press(2)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[2] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "00:45"
+                on_release: root.on_button_press(3)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[3] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "01:00"
+                on_release: root.on_button_press(4)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[4] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "01:15"
+                on_release: root.on_button_press(5)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[5] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "01:30"
+                on_release: root.on_button_press(6)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[6] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "01:45"
+                on_release: root.on_button_press(7)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[7] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "02:00"
+                on_release: root.on_button_press(8)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[8] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "02:15"
+                on_release: root.on_button_press(9)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[9] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "02:30"
+                on_release: root.on_button_press(10)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[10] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "02:45"
+                on_release: root.on_button_press(11)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[11] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "03:00"
+                on_release: root.on_button_press(12)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[12] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "03:15"
+                on_release: root.on_button_press(13)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[13] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "03:30"
+                on_release: root.on_button_press(14)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[14] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "03:45"
+                on_release: root.on_button_press(15)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[15] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "04:00"
+                on_release: root.on_button_press(16)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[16] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "04:15"
+                on_release: root.on_button_press(17)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[17] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "04:30"
+                on_release: root.on_button_press(18)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[18] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "04:45"
+                on_release: root.on_button_press(19)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[19] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "05:00"
+                on_release: root.on_button_press(20)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[20] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "05:15"
+                on_release: root.on_button_press(21)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[21] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "05:30"
+                on_release: root.on_button_press(22)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[22] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "05:45"
+                on_release: root.on_button_press(23)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[23] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "06:00"
+                on_release: root.on_button_press(24)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[24] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "06:15"
+                on_release: root.on_button_press(25)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[25] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "06:30"
+                on_release: root.on_button_press(26)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[26] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "06:45"
+                on_release: root.on_button_press(27)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[27] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "07:00"
+                on_release: root.on_button_press(28)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[28] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "07:15"
+                on_release: root.on_button_press(29)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[29] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "07:30"
+                on_release: root.on_button_press(30)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[30] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "07:45"
+                on_release: root.on_button_press(31)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[31] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "08:00"
+                on_release: root.on_button_press(32)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[32] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "08:15"
+                on_release: root.on_button_press(33)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[33] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "08:30"
+                on_release: root.on_button_press(34)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[34] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "08:45"
+                on_release: root.on_button_press(35)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[35] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "09:00"
+                on_release: root.on_button_press(36)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[36] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "09:15"
+                on_release: root.on_button_press(37)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[37] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "09:30"
+                on_release: root.on_button_press(38)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[38] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "09:45"
+                on_release: root.on_button_press(39)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[39] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "10:00"
+                on_release: root.on_button_press(40)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[40] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "10:15"
+                on_release: root.on_button_press(41)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[41] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "10:30"
+                on_release: root.on_button_press(42)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[42] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "10:45"
+                on_release: root.on_button_press(43)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[43] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "11:00"
+                on_release: root.on_button_press(44)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[44] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "11:15"
+                on_release: root.on_button_press(45)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[45] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "11:30"
+                on_release: root.on_button_press(46)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[46] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "11:45"
+                on_release: root.on_button_press(47)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[47] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "12:00"
+                on_release: root.on_button_press(48)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[48] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "12:15"
+                on_release: root.on_button_press(49)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[49] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "12:30"
+                on_release: root.on_button_press(50)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[50] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "12:45"
+                on_release: root.on_button_press(51)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[51] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "13:00"
+                on_release: root.on_button_press(52)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[52] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "13:15"
+                on_release: root.on_button_press(53)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[53] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "13:30"
+                on_release: root.on_button_press(54)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[54] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "13:45"
+                on_release: root.on_button_press(55)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[55] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "14:00"
+                on_release: root.on_button_press(56)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[56] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "14:15"
+                on_release: root.on_button_press(57)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[57] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "14:30"
+                on_release: root.on_button_press(58)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[58] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "14:45"
+                on_release: root.on_button_press(59)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[59] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "15:00"
+                on_release: root.on_button_press(60)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[60] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "15:15"
+                on_release: root.on_button_press(61)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[61] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "15:30"
+                on_release: root.on_button_press(62)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[62] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "15:45"
+                on_release: root.on_button_press(63)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[63] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "16:00"
+                on_release: root.on_button_press(64)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[64] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "16:15"
+                on_release: root.on_button_press(65)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[65] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "16:30"
+                on_release: root.on_button_press(66)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[66] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "16:45"
+                on_release: root.on_button_press(67)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[67] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "17:00"
+                on_release: root.on_button_press(68)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[68] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "17:15"
+                on_release: root.on_button_press(69)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[69] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "17:30"
+                on_release: root.on_button_press(70)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[70] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "17:45"
+                on_release: root.on_button_press(71)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[71] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "18:00"
+                on_release: root.on_button_press(72)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[72] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "18:15"
+                on_release: root.on_button_press(73)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[73] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "18:30"
+                on_release: root.on_button_press(74)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[74] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "18:45"
+                on_release: root.on_button_press(75)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[75] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "19:00"
+                on_release: root.on_button_press(76)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[76] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "19:15"
+                on_release: root.on_button_press(77)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[77] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "19:30"
+                on_release: root.on_button_press(78)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[78] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "19:45"
+                on_release: root.on_button_press(79)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[79] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "20:00"
+                on_release: root.on_button_press(80)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[80] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "20:15"
+                on_release: root.on_button_press(81)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[81] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "20:30"
+                on_release: root.on_button_press(82)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[82] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "20:45"
+                on_release: root.on_button_press(83)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[83] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "21:00"
+                on_release: root.on_button_press(84)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[84] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "21:15"
+                on_release: root.on_button_press(85)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[85] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "21:30"
+                on_release: root.on_button_press(86)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[86] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "21:45"
+                on_release: root.on_button_press(87)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[87] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "22:00"
+                on_release: root.on_button_press(88)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[88] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "22:15"
+                on_release: root.on_button_press(89)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[89] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "22:30"
+                on_release: root.on_button_press(90)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[90] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "22:45"
+                on_release: root.on_button_press(91)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[91] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "23:00"
+                on_release: root.on_button_press(92)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[92] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "23:15"
+                on_release: root.on_button_press(93)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[93] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "23:30"
+                on_release: root.on_button_press(94)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[94] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+            Button:
+                text: "23:45"
+                on_release: root.on_button_press(95)
+                background_color: (0, 1, 1, 1) if root.time_shown_list[95] else (1, 1, 1, 1)
+                font_size: min(self.height * 0.6, self.width * 0.21)
+
+

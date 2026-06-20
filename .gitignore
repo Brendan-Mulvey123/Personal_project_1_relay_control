@@ -1,0 +1,8 @@
+project_layout.txt
+project_layout.odt
+data/credentials.json
+data/settings.json
+data/weekly_schedule.json
+test_stuff.py
+logic/__pycache__/
+widgets/__pycache__/

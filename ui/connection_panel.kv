@@ -1,0 +1,131 @@
+#:import Window kivy.core.window.Window
+
+<ConnectionPanel>:
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_x: 1
+        size_hint_y: 1
+
+        Label:
+            text: "Connect to relay board"
+            size_hint_y: None
+            height: Window.height / 5
+            size_hint_x: 1
+            font_size: min(Window.height / 8, Window.width / 11)
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: max(60, Window.height / 10)
+            width: Window.width
+
+            Label:
+                text: "ip address"
+                font_size: min(Window.height / 20, Window.width / 25)
+                size_hint_x: None
+                width: (Window.width * 0.2) - 10
+
+            TextInput:
+                id: ip_input
+                text: root.get_ip_address() if root.board_connection is not None else ""
+                multiline: False
+                size_hint_x: None
+                width: (Window.width  * 0.8) - 10
+                font_size: Window.height * 0.06
+                on_text: root.update_status()
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: max(60, Window.height / 10)
+            width: Window.width
+
+            Label:
+                text: "Port number"
+                font_size: min(Window.height / 22, Window.width / 27)
+                size_hint_x: None
+                width: (Window.width * 0.2) - 10
+
+            TextInput:
+                id: ip_input2
+                text: root.get_port_number() if root.board_connection is not None else ""
+                multiline: False
+                size_hint_x: None
+                width: (Window.width  * 0.8) - 10
+                font_size: Window.height * 0.06
+                on_text: root.update_status()
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: max(60, Window.height / 10)
+            width: Window.width
+
+            Label:
+                text: "Password"
+                font_size: min(Window.height / 22, Window.width / 27)
+                size_hint_x: None
+                width: (Window.width * 0.2) - 10
+
+            TextInput:
+                id: ip_input3
+                text: root.get_password() if root.board_connection is not None else ""
+                multiline: False
+                size_hint_x: None
+                width: (Window.width  * 0.8) - 10
+                font_size: Window.height * 0.06
+                password: True
+                on_text: root.update_status()
+
+        Label:
+            id: label_status
+            text: root.connection_status
+            font_size: min(Window.height / 22, Window.width / 27)
+            height: max(60, Window.height / 10)
+            size_hint_x: 1
+
+
+        Widget:
+            size_hint_y: None
+            width: Window.width
+            height: Window.height * 0.1
+
+        BoxLayout:
+            size_hint_y: None
+            orientation: "horizontal"
+            spacing: 20
+            height: Window.height * 0.2
+
+            Button:
+                text: "Connect"
+                on_release: root.on_try_connection()
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+            Button:
+                text: "Save settings"
+                font_size: min(self.height * 0.6, self.width * 0.15)
+                on_release: root.on_save_settings()
+
+            Button:
+                text: "Back to\nmenu"
+                on_release: root.go_back_to_menu()
+                font_size: min(self.height * 0.45, self.width * 0.15)
+
+            Button:
+                text: "Exit"
+                on_release: root.exit_app()
+                font_size: min(self.height * 0.6, self.width * 0.15)
+
+        Label:
+            id: label_button_response
+            text: root.button_feedback
+            size_hint_y: None
+            width: Window.width
+            height: Window.height * 0.1
+            font_size: min(self.height * 0.6, self.width * 0.15)

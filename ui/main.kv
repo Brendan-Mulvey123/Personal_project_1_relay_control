@@ -1,0 +1,151 @@
+#:import Window kivy.core.window.Window
+
+<MainScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 10
+        spacing: 10
+        size_hint_x: 1
+        size_hint_y: 1
+
+        Widget:
+            size_hint_y: None
+            size_hint_x: 1
+            height: Window.height * 0.01
+
+        Label:
+            text: "Relay board control"
+            size_hint_y: None
+            height: Window.height * 0.2
+            size_hint_x: 1
+            font_size: min(Window.height / 8, Window.width / 11)
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: Window.height * 0.1
+            width: Window.width
+
+            Label:
+                text: "board status:"
+                size_hint_y: 1
+                size_hint_x: None
+                width: (Window.width * 0.3) - 10
+                font_size: min(self.height * 0.6, self.width * 0.15)
+                color: (0, 0, 0, 1)
+                canvas.before:
+                    Color:
+                        # Set your color using Red, Green, Blue, Alpha (transparency) percentages
+                        rgba: (0.9, 0.9, 0.9, 1)
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+
+            Label:
+                text: root.Relay_status
+                size_hint_y: 1
+                size_hint_x: None
+                width: (Window.width * 0.7) - 30
+                text_size: self.size
+                font_size: min(self.height * 0.6, self.width * 0.15)
+                halign: 'left'
+                valign: 'middle'
+                color: (0, 0, 0, 1)
+                canvas.before:
+                    Color:
+                        # Set your color using Red, Green, Blue, Alpha (transparency) percentages
+                        rgba: root.status_color
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+
+        Button:
+            text: "Turn relay on or off"
+            size_hint_y: None
+            height: Window.height * 0.1
+            on_release: root.Turn_on_or_off_relay(False)
+            font_size: min(self.height * 0.6, self.width * 0.15)
+
+        Button:
+            text: "Turn relay on with timer"
+            size_hint_y: None
+            height: Window.height * 0.1
+            on_release: root.Turn_on_or_off_relay(True)
+            font_size: min(self.height * 0.6, self.width * 0.15)
+
+        Label:
+            text: root.Timer_status
+            size_hint_y: None
+            size_hint_x: 1
+            height: Window.height * 0.1
+            font_size: min(self.height * 0.6, self.width * 0.15)
+            color: (0, 0, 0, 1)
+            canvas.before:
+                Color:
+                    # Set your color using Red, Green, Blue, Alpha (transparency) percentages
+                    rgba: (0.9, 0.9, 0.9, 1)
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: Window.height * 0.1
+            width: Window.width
+
+            Button:
+                text: "Turn scheduler on or off"
+                size_hint_y: 1
+                size_hint_x: 0.49
+                on_release: root.Enable_disable_scheduler()
+                font_size: min(self.height * 0.5, self.width * 0.08)
+
+            Label:
+                text: root.Scheduler_enabled
+                size_hint_x: 0.49
+                font_size: min(self.height * 0.6, self.width * 0.15)
+                color: (0, 0, 0, 1)
+                canvas.before:
+                    Color:
+                        # Set your color using Red, Green, Blue, Alpha (transparency) percentages
+                        rgba: (0.9, 0.9, 0.9, 1)
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+
+
+        BoxLayout:
+            size_hint_y: None
+            size_hint_x: None
+            orientation: "horizontal"
+            spacing: 20
+            height: Window.height * 0.1
+            width: Window.width
+
+            Button:
+                text: "Change Schedule"
+                size_hint_y: 1
+                on_release: root.switch_to_scheduler_panel()
+                font_size: min(self.height * 0.5, self.width * 0.1)
+
+            Button:
+                text: "Connection settings"
+                size_hint_y: 1
+                on_release: root.switch_to_connection_panel()
+                font_size: min(self.height * 0.5, self.width * 0.1)
+
+
+        Label:
+            text: ""
+            size_hint_y: 1
+ #           height: Window.height * 0.69
+
+
+
+
