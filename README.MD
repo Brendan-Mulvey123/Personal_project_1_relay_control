@@ -19,3 +19,9 @@ To run:
 1. Setup a local environment running python3 with the kivy libaries installed.
 2. Download the git repo.
 3. Run  `python3 main.py` from the root of the directory.
+
+Screenshots:
+
+![main menu](assets/Relay_control1.png)
+![connection screen](assets/Relay_control2.png)
+![scheduler screen](assets/Relay_control3.png)
